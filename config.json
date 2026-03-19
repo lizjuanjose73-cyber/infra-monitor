@@ -1,0 +1,47 @@
+{
+  "_comment": "Archivo de configuración central del sistema de monitoreo de infraestructura.",
+
+  "collection": {
+    "_comment": "Parámetros de recolección para bash_collector.sh",
+    "interval_seconds": 30,
+    "memory_threshold_percent": 5.0,
+    "log_dir": "logs",
+    "log_retention_days": 7
+  },
+
+  "thresholds": {
+    "_comment": "Umbrales para generar alertas en analyzer.py (valores en porcentaje)",
+    "cpu_percent": 80,
+    "ram_percent": 70,
+    "disk_percent": 90
+  },
+
+  "critical_processes": {
+    "_comment": "Lista de procesos que deben estar activos. El analizador alertará si alguno no corre.",
+    "required": [
+      "sshd",
+      "cron",
+      "systemd"
+    ]
+  },
+
+  "alert_settings": {
+    "_comment": "Control de alertas: cooldown evita duplicados en intervalos cortos.",
+    "cooldown_seconds": 300,
+    "alert_history_file": "logs/alert_history.json",
+    "alert_csv_file": "logs/alert_history.csv"
+  },
+
+  "email": {
+    "_comment": "Configuración opcional de correo. Dejar 'enabled' en false si no se usa.",
+    "enabled": false,
+    "smtp_host": "smtp.example.com",
+    "smtp_port": 587,
+    "smtp_user": "monitor@example.com",
+    "smtp_password": "",
+    "recipients": [
+      "admin@example.com",
+      "ops-team@example.com"
+    ]
+  }
+}

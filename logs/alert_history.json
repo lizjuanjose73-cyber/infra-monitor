@@ -1,0 +1,9 @@
+[
+  {
+    "timestamp": "2026-03-19 15:07:29",
+    "type": "PROCESS_MISSING",
+    "message": "Proceso crítico 'sshd' no está activo",
+    "value": 0,
+    "threshold": 1
+  }
+]

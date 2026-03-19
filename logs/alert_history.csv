@@ -1,0 +1,2 @@
+timestamp,type,message,value,threshold
+2026-03-19 15:07:29,PROCESS_MISSING,Proceso crítico 'sshd' no está activo,0,1
